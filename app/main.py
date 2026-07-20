@@ -1,5 +1,6 @@
 from fastapi import FastAPI
 
+from app.api.chat import router as chat_router
 from app.config.settings import settings
 
 app = FastAPI(
@@ -17,3 +18,5 @@ def health_check():
         "openai_configured": bool(settings.openai_api_key),
         "gemini_configured": bool(settings.gemini_api_key),
     }
+
+app.include_router(chat_router)
